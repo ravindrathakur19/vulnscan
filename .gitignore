@@ -1,0 +1,20 @@
+# never commit secrets, state or keys
+terraform.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/
+*.pem
+k8s/secrets.yaml
+.env
+# local / CI output
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+coverage.xml
+pytest-report.xml
+bandit-report.json
+trivy-report.json
+trivy-cache/
+reports/*
+!reports/.gitkeep
