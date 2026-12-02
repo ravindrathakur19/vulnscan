@@ -1,8 +1,9 @@
 # Copy to terraform.tfvars and fill in your own values. Never commit terraform.tfvars.
 aws_region           = "ap-south-1"
 project_name         = "vulnscan-pro"
-instance_type        = "t3.micro"
-root_volume_size_gb  = 20
+instance_type        = "t3.medium"   # K3s + Jenkins + monitoring need 3-4 GB RAM; t3.micro (1 GB) is too small
+root_volume_size_gb  = 30
 key_pair_name        = "vulnscan-key"     # must already exist in the target AWS account/region
 ssh_cidr             = "203.0.113.4/32"   # YOUR IP only - run `curl -s ifconfig.me` to find it
 allowed_http_cidr    = "0.0.0.0/0"
+jenkins_cidrs        = ["0.0.0.0/0"]   # or your IP + GitHub hook CIDRs
