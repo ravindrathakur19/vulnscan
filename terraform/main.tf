@@ -20,6 +20,14 @@ terraform {
 
 provider "aws" {
   region = var.aws_region
+
+  # every resource gets these tags -> cost allocation in Cost Explorer
+  default_tags {
+    tags = {
+      Project   = var.project_name
+      ManagedBy = "terraform"
+    }
+  }
 }
 
 # Ubuntu Server 22.04 LTS, resolved dynamically (no hardcoded, region-specific AMI ID)
@@ -63,6 +71,14 @@ resource "aws_security_group" "vulnscan" {
   }
 
   ingress {
+    description = "Jenkins UI + GitHub webhook (narrow jenkins_cidrs if you can)"
+    from_port   = 8080
+    to_port     = 8080
+    protocol    = "tcp"
+    cidr_blocks = var.jenkins_cidrs
+  }
+
+  ingress {
     description = "HTTPS"
     from_port   = 443
     to_port     = 443
@@ -94,6 +110,11 @@ resource "aws_instance" "vulnscan" {
   instance_type          = var.instance_type
   key_name               = var.key_pair_name
   vpc_security_group_ids = [aws_security_group.vulnscan.id]
+  iam_instance_profile   = aws_iam_instance_profile.ec2.name   # least-privilege role (iam_s3.tf)
+
+  metadata_options {
+    http_tokens = "required"   # IMDSv2 only
+  }
 
   root_block_device {
     volume_size           = var.root_volume_size_gb
