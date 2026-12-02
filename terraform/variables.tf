@@ -17,9 +17,9 @@ variable "instance_type" {
 }
 
 variable "root_volume_size_gb" {
-  description = "EBS root volume size in GB"
+  description = "EBS root volume size in GB (Docker images, K3s, Jenkins and the Trivy cache need more than 20)"
   type        = number
-  default     = 20
+  default     = 30
 }
 
 variable "ssh_cidr" {
@@ -40,4 +40,10 @@ variable "allowed_http_cidr" {
   description = "CIDR allowed to reach ports 80/443. 0.0.0.0/0 is normal for a public demo site."
   type        = string
   default     = "0.0.0.0/0"
+}
+
+variable "jenkins_cidrs" {
+  description = "CIDRs allowed to reach Jenkins on port 8080. GitHub webhooks must reach it; 0.0.0.0/0 is the simple demo choice (Jenkins login protects it). Stricter: your IP plus the hook ranges from https://api.github.com/meta"
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
 }
