@@ -1,3 +1,5 @@
+# NOTE: started by monitoring/docker-compose.yml with host networking, so every target is on localhost.
+# localhost:30920 = fixed NodePort of scanner-service metrics (k8s/scanner-service.yaml), not exposed in the security group.
 # Run Prometheus bound to the K3s node's private interface only, e.g.:
 #   docker run -d --name prometheus -p 127.0.0.1:9090:9090 \
 #     -v $(pwd)/prometheus.yml:/etc/prometheus/prometheus.yml \
@@ -11,7 +13,7 @@ global:
 alerting:
   alertmanagers:
     - static_configs:
-        - targets: ["alertmanager:9093"]
+        - targets: ["localhost:9093"]
 
 rule_files:
   - "alerts.yml"
@@ -19,7 +21,7 @@ rule_files:
 scrape_configs:
   - job_name: "node-exporter"
     static_configs:
-      - targets: ["node-exporter:9100"]
+      - targets: ["localhost:9100"]
 
   - job_name: "vulnscan-app"
     # app.py starts this on METRICS_PORT (default 9200), separate from the
@@ -27,7 +29,7 @@ scrape_configs:
     # "scanner-service" is the Kubernetes Service name (k8s/scanner-service.yaml);
     # change this to the container's own address if running outside K8s.
     static_configs:
-      - targets: ["scanner-service:9200"]
+      - targets: ["localhost:30920"]
 
   - job_name: "prometheus"
     static_configs:
