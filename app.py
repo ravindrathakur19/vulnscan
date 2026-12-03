@@ -3,8 +3,8 @@ VulnScan Pro - Web App
 Flask + Socket.IO for live scan output, with SSRF-safe target validation,
 disk-backed scan/report storage (survives pod restarts) and Prometheus metrics.
 """
-import eventlet
-eventlet.monkey_patch()
+# import eventlet
+# eventlet.monkey_patch()
 
 import logging
 import os
@@ -64,7 +64,7 @@ def create_app():
     app.extensions["scan_store"] = store
 
     socketio = SocketIO(app, cors_allowed_origins=os.environ.get("CORS_ALLOWED_ORIGINS", "*"),
-                        async_mode="eventlet", logger=False, engineio_logger=False)
+                        async_mode="threading", logger=False, engineio_logger=False)
 
     metrics_port = os.environ.get("METRICS_PORT")
     if METRICS_AVAILABLE and metrics_port:
