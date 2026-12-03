@@ -17,7 +17,7 @@ FROM python:3.12-slim AS runtime
 # installing unused network-scanning tools in a public-facing container is an
 # avoidable attack-surface and image-size cost.
 RUN apt-get update \
- && apt-get install -y --no-install-recommends curl \
+ && apt-get upgrade -y && apt-get install -y --no-install-recommends curl \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

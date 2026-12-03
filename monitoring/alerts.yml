@@ -40,7 +40,7 @@ groups:
           description: "More than 20% of recent scans are failing - check application logs."
 
       - alert: ReportStorageNotWritable
-        expr: up{job="vulnscan-app"} == 0
+        expr: up{job="vulnscan-scanner"} == 0
         for: 2m
         labels:
           severity: critical
