@@ -17,6 +17,8 @@ metadata:
     app: vuln-scanner
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: vuln-scanner
