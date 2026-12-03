@@ -52,5 +52,5 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
 # eventlet worker matches the app's Socket.IO async_mode; one worker is
 # required for in-process Socket.IO broadcast to stay consistent (see README
 # "Scaling limitations" before trying to run >1 replica/worker).
-CMD ["gunicorn", "--worker-class", "eventlet", "-w", "1", \
+CMD ["gunicorn", "--worker-class", "gthread", "--threads", "4", "-w", "1", \
      "--bind", "0.0.0.0:5000", "--access-logfile", "-", "app:app"]
